@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Daniela 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Comic Sans MS", cursive;
+    background: linear-gradient(180deg, #0b1d3a, #132f5e);
+    text-align:center;
+    overflow:hidden;
+    color:white;
+    position:relative;
+}
+
+/* 🌙 Luna arriba */
+.luna{
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    font-size: 60px;
+}
+
+/* 🌟 Estrellas */
+.estrella{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: parpadear 2s infinite alternate;
+}
+
+@keyframes parpadear{
+    from {opacity:0.1;}
+    to {opacity:1;}
+}
+
+h1{
+    margin-top:40px;
+    color:#ffd1e8;
+}
+
+button{
+    position: relative; /* asegúrate de que tengan posición */
+    z-index: 1000;      /* mayor que los corazones */
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+
+#si{
+    background:#ff4d88;
+    color:white;
+    font-weight:bold;
+}
+
+#no{
+    background:#777;
+    color:white;
+}
+
+.snoopy{
+    width:220px;
+    margin-top:20px;
+}
+
+#sorpresa{
+    display:none;
+    margin-top:40px;
+    padding:20px;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* 💙 Corazones y mensajes lloviendo */
+.corazon{
+    position:fixed;
+    animation:lluvia linear forwards;
+    opacity:0.8;
+    pointer-events:none;
+    z-index:999;
+}
+
+@keyframes lluvia{
+    from { transform: translateY(-10vh); opacity:1; }
+    to { transform: translateY(100vh); opacity:0.1; }
+}
+</style>
+</head>
+<body>
+
+<!-- 🌙 Luna -->
+<div class="luna">🌙</div>
+
+<h1>Daniela 💕<br>¿Quieres ser mi San Valentín?</h1>
+
+<img class="snoopy" src="kkk.png">
+
+<div>
+    <button id="si">Sí 💖</button>
+    <button id="no">No 😢</button>
+</div>
+
+<div id="sorpresa">
+    <h1>💌 Sorpresa</h1>
+    <img class="snoopy" src="snp.png">
+
+    <p style="font-size:22px; max-width:600px; margin:auto;">
+        Daniela, eres una niña muy especial 💖<br><br>
+        Como Snoopy, quiero hacerte sonreír siempre,<br>
+        acompañarte en los días buenos y en los no tan buenos.<br><br>
+        Gracias por existir y por ser tan bonita persona.<br>
+        Hoy solo quería recordarte lo importante que eres ✨
+    </p>
+
+    <h2>Feliz San Valentín 💕</h2>
+</div>
+
+<script>
+// 🌟 Crear estrellas
+for(let i=0;i<50;i++){
+    let estrella = document.createElement("div");
+    estrella.className = "estrella";
+    estrella.style.top = Math.random() * window.innerHeight + "px";
+    estrella.style.left = Math.random() * window.innerWidth + "px";
+    estrella.style.width = (Math.random()*2+1)+"px";
+    estrella.style.height = estrella.style.width;
+    estrella.style.animationDuration = (Math.random()*3+1)+"s";
+    document.body.appendChild(estrella);
+}
+
+// 💙 Mensajes y corazones lloviendo
+const mensajes = ["💖","💙","Te amo","Te quiero","Eres mi mundo","Mi vida","Mi corazón es tuyo"
+
+,"Nunca te olvidaré"
+
+,"Eres mi todo"
+
+,"Contigo siempre"
+
+,"Mi amor eterno"
+
+,"Te quiero mucho"
+
+,"Eres mi sol"
+
+,"Solo tú"
+
+,"Siempre juntos"
+
+,"Mi razón de sonreír"
+
+
+,"Eres mi cielo"
+
+,"Mi mundo eres tú"
+,"Te pienso siempre"
+
+,"Mi alegría eres tú"
+
+,"Siempre en mi corazón"
+
+,"Mi vida eres tú"
+
+,"Eres mi estrella"
+
+,"Solo te quiero a ti"
+
+,"Mi amor verdadero"
+
+,"Siempre te amaré"
+
+,"Eres mi sueño"
+
+,"Mi tesoro"
+
+,"Siempre en mi mente"
+
+,"Mi dulce amor"
+
+,"Eres mi paz"
+
+,"Contigo todo es mejor"
+
+,"Te extraño"
+
+,"Eres mi razón"
+
+,"Mi todo"
+
+,"Siempre tú"
+
+,"Mi cielo eres tú"
+
+,"Te necesito"
+
+,"Eres mi alegría"
+
+,"Siempre juntos mi amor"
+
+,"Mi corazón late por ti"
+
+,"Eres mi mitad"
+
+,"Solo pienso en ti"
+
+,"Mi amor infinito"
+
+,"Eres mi inspiración"
+
+,"Mi vida sin ti no existe"
+
+,"Te llevo en mi corazón"
+
+,"Siempre tu amor"
+
+,"Eres mi universo"
+
+,"Mi felicidad eres tú"
+
+,"Contigo hasta el fin","Te amo para siempre"];
+
+function crearCorazon(){
+    let corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.innerHTML = mensajes[Math.floor(Math.random()*mensajes.length)];
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (Math.random()*20 + 12) + "px";
+    corazon.style.animationDuration = (Math.random()*5 + 3) + "s";
+    document.body.appendChild(corazon);
+    setTimeout(()=>corazon.remove(), 8000);
+}
+
+// Lluvia continua
+setInterval(crearCorazon, 150); // cada 0.15s aparece un nuevo corazón/mensaje
+
+// 💖 Botones
+let sizeSi = 1;
+let sizeNo = 1;
+let contadorNo = 0;
+let huidaNo = 0;
+const btnNo = document.getElementById("no");
+
+// Función huir
+function huir(){
+    const maxX = window.innerWidth - btnNo.offsetWidth;
+    const maxY = window.innerHeight - btnNo.offsetHeight;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    btnNo.style.position = "fixed";
+    btnNo.style.left = x + "px";
+    btnNo.style.top = y + "px";
+}
+
+// Huir 3 veces
+function intentarHuir(){
+    if(huidaNo < 3){
+        huidaNo++;
+        huir();
+    }
+}
+
+btnNo.addEventListener("mouseenter", intentarHuir);
+btnNo.addEventListener("touchstart", intentarHuir);
+
+btnNo.addEventListener("click", () => {
+    contadorNo++;
+    sizeNo -= 0.15;
+    sizeSi += 0.15;
+    if(sizeNo <= 0.2) sizeNo = 0.2;
+    btnNo.style.transform = `scale(${sizeNo})`;
+    document.getElementById("si").style.transform = `scale(${sizeSi})`;
+
+    if(huidaNo>=3 && contadorNo>=2){
+        btnNo.id = "si";
+        btnNo.innerHTML = "Sí 💖";
+        btnNo.style.background = "#ff4d88";
+        btnNo.style.fontWeight = "bold";
+        btnNo.removeEventListener("mouseenter", intentarHuir);
+        btnNo.removeEventListener("touchstart", intentarHuir);
+        btnNo.addEventListener("click", mostrarSorpresa);
+    }
+});
+
+document.getElementById("si").addEventListener("click", mostrarSorpresa);
+
+function mostrarSorpresa(){
+    let sorpresa = document.getElementById("sorpresa");
+    sorpresa.style.display = "block";
+
+    // bajar automático
+    setTimeout(()=>{
+        sorpresa.scrollIntoView({behavior:"smooth"});
+    },300);
+
+    // lluvia extra
+    for(let i=0;i<30;i++){
+        let corazon = document.createElement("div");
+        corazon.className="corazon";
+        corazon.innerHTML=mensajes[Math.floor(Math.random()*mensajes.length)];
+        corazon.style.left=Math.random()*100+"vw";
+        corazon.style.fontSize=(Math.random()*20+20)+"px";
+        corazon.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(corazon);
+        setTimeout(()=>corazon.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
